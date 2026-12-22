@@ -1,0 +1,178 @@
+.acPay{--ac-fg:#f7f7f8;--ac-sub:#b4b6c0;--ac-rule:#ffffff2c;--ac-green:#c1ff44;--ac-violet:#adbcff;color:var(--ac-fg);font-variant-numeric:tabular-nums}
+.acPay :is(.acPayQuotes,.acPayPath,.acPayTool){margin:clamp(38px,5vw,78px) 0 0;padding:0}
+.acPay ul,.acPay ol{list-style:none}
+.acPay .acPayNote{max-width:65em;color:var(--ac-sub);font-size:.9rem;line-height:1.85;margin-top:22px;text-wrap:pretty}
+.acPay :is(button,input,a):focus-visible{outline:2px solid var(--ac-green);outline-offset:3px}
+.acPayToolbar,.acPayFilter,.acPayPayout{display:flex;align-items:center}
+.acPayToolbar{justify-content:space-between;color:var(--ac-sub);font-size:.9rem}
+.acPayFilter{gap:clamp(16px,3vw,44px)}
+.acPayFilter button{position:relative;padding:10px 0 20px;font-size:clamp(.95rem,1.25vw,1.12rem)}
+.acPayFilter button[aria-pressed=true]{color:var(--ac-green)}
+.acPayFilter button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:currentColor}
+.acPayPath li{position:relative;display:grid;grid-template-columns:6% 30% 1fr;column-gap:4%;align-items:start;padding:clamp(28px,3.2vw,48px) 0;border-top:1px solid var(--ac-rule)}
+.acPayPath li:last-child{border-bottom:1px solid var(--ac-rule)}
+.acPayStep{color:var(--ac-green);font:400 clamp(1.25rem,2.45vw,2.25rem)/1.05 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.acPayPath li:nth-child(n+3) .acPayStep{color:var(--ac-violet)}
+.acPayPath small{display:block;font-size:.91rem;color:var(--ac-sub);margin-bottom:10px}
+.acPayPath h3,.acPayAsk h3{font-size:clamp(1.35rem,2.1vw,1.88rem);font-weight:480;letter-spacing:-.035em;line-height:1.35}
+.acPayPath p,.acPayAsk p{font-size:clamp(.96rem,1.13vw,1.04rem);color:#d4d4dc;line-height:1.84;text-wrap:pretty}
+.acPayPath b{display:block;color:var(--ac-fg);font-size:1.04em;font-weight:570;margin-bottom:5px}
+.acPayMath,.acPayAsk{display:grid;grid-template-columns:40% 1fr;gap:10%;padding:clamp(26px,3.8vw,62px) 0;border-block:1px solid var(--ac-rule)}
+.acPayInputs{display:flex;flex-direction:column;gap:20px;align-self:center}
+.acPayInputs label{display:grid;grid-template-columns:1fr auto;align-items:baseline;font-size:1rem;gap:7px}
+.acPayInputs b{font-size:clamp(1.1rem,1.4vw,1.36rem);letter-spacing:-.03em;font-weight:490}
+.acPayInputs input[type=range]{accent-color:var(--ac-green);color-scheme:dark;grid-column:1/-1;width:100%;height:32px;margin:0;cursor:pointer}
+.acPayPayout{gap:8px;flex-wrap:wrap}
+.acPayPayout span{margin-right:auto}
+.acPayPayout button{min-height:40px;padding:0 .77em;font-size:.95rem;border:1px solid #ffffff50;border-radius:40px}
+.acPayPayout button[aria-pressed=true]{background:var(--ac-green);border-color:var(--ac-green);color:#121212}
+.acPayPayout button:disabled{opacity:.45;cursor:default}
+.acPayResult{align-self:center;min-width:0}
+.acPayResult>span{display:block;font-size:.93rem;color:var(--ac-sub)}
+.acPayResult strong{display:block;margin-top:18px;font:400 clamp(3.2rem,6.8vw,6.6rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.066em;white-space:nowrap}
+.acPayResult small{font-size:.52em;margin-right:.17em;vertical-align:.41em}
+.acPayMeter{display:flex;height:9px;background:#ffffff23;margin:30px 0 22px;overflow:hidden}
+.acPayMeter i{display:block;background:var(--ac-green);transition:width .18s ease-out}
+.acPayMeter i+i{background:var(--ac-violet)}
+.acPayResult p{display:flex;gap:10px;align-items:center;padding:9px 0;font-size:1rem}
+.acPayResult p:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac-green)}
+.acPayResult p+p:before{background:var(--ac-violet)}
+.acPayResult p:last-child{padding-top:16px;margin-top:6px;border-top:1px solid var(--ac-rule);color:var(--ac-sub)}
+.acPayResult p:last-child:before{display:none}
+.acPayResult b{margin-left:auto;font-weight:480}
+.acPayAsk{padding:0;margin-top:clamp(38px,6vw,80px);border:none}
+.acPayAsk h3{font-size:clamp(1.6rem,2.8vw,2.65rem)}
+.acPayAsk p{padding-block:17px;border-bottom:1px solid var(--ac-rule)}
+.acPayAsk p:first-child{padding-top:0}
+@media(hover:hover){
+ .acPayPayout button:enabled:hover{border-color:var(--ac-green)}
+}
+@media(max-width:960px){
+ .acPayPath li{grid-template-columns:7% 30% 1fr;gap:12px 4%}
+ .acPayPath li p:last-child{grid-column:3}
+ .acPayMath,.acPayAsk{grid-template-columns:43% 1fr;gap:7%}
+ .acPayPayout span{width:100%;margin-bottom:3px}
+}
+@media(max-width:760px){
+ .acPayPath li{grid-template-columns:11% 1fr}
+ .acPayPath li p,.acPayPath li p:last-child{grid-column:2}
+ .acPayPath small{margin-bottom:5px}
+ .acPayPath b{margin-bottom:2px;color:var(--ac-violet)}
+ .acPayMath,.acPayAsk{grid-template-columns:1fr;gap:32px}
+ .acPayPayout span{width:auto;margin-bottom:0}
+ .acPayResult{border-top:1px solid var(--ac-rule);padding-top:28px}
+ .acPayResult strong{font-size:clamp(3.35rem,13.9vw,5.6rem)}
+ .acPayInputs{gap:15px}
+ .acPayAsk{gap:22px}
+ .acPayAsk br{display:none}
+}
+@media(max-width:440px){
+ .acPayToolbar>span{font-size:.79rem}
+ .acPayPayout span{width:100%}
+ .acPay .acPayNote{font-size:.83rem}
+}
+.guideInsight .demandScope{font-size:.84rem;color:#adb0bc;margin-top:14px}
+.salaryData{margin-top:clamp(32px,5vw,72px);padding-block:clamp(26px,4vw,60px) 0;border-top:1px solid var(--ac-rule)}
+.payNumbers,.roadStart{display:grid;grid-template-columns:1fr 1.24fr;gap:8%}
+.payNumbers h3,.roadStart small{font-weight:450;font-size:clamp(.99rem,1.32vw,1.27rem);line-height:1.5}
+.payHeroNumber{font:460 clamp(4.25rem,7.25vw,7.8rem)/1.15 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.073em;color:var(--ac-green);margin:20px 0 18px}
+.payHeroNumber sup{font-size:.48em;vertical-align:.77em;margin-right:.15em}
+.acPay :is(.payNumbers p,.salaryCampus,.paySources,.roadStart p,.acPayQuotes>p:first-of-type){color:#c9cbd4;font-size:clamp(.94rem,1.12vw,1.1rem);line-height:1.82}
+.payBar{display:grid;grid-template-columns:auto 1fr auto;gap:9px 16px;align-items:baseline;margin-top:21px}
+.payBar strong{font-size:1.02rem;font-weight:510}
+.payBar small{color:var(--ac-sub)}
+.payBar b{font:500 clamp(1.14rem,1.7vw,1.8rem)/1 Arial;letter-spacing:-.03em}
+.payBar div{background:#ffffff18;grid-column:1/-1;border-radius:3px;overflow:hidden;height:7px}
+.payBar i{display:block;height:100%;background:linear-gradient(95deg,#9faaff,#cee0ff);border-radius:3px;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){
+  .salaryData[data-arrived] .payBar i{animation:spread .9s .18s cubic-bezier(.2,.61,.28,1) backwards}
+  @keyframes spread{from{transform:scaleX(0)}}
+}
+.salaryCampus{border-left:2px solid var(--ac-green);padding-left:18px;margin-top:34px;max-width:62em}
+.salaryCampus b{color:var(--ac-fg);font-weight:550;margin-right:.4em}
+.acPay .paySources{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 30px;margin-top:10px;font-size:.9rem;color:#bdcaff}
+.paySources details{max-width:44rem}
+.paySources a,.paySources details div{display:inline-flex;align-items:center;gap:8px}
+.paySources details div{gap:2px 16px;flex-wrap:wrap}
+.paySources a:hover,.paySources summary:hover{color:var(--ac-green)}
+.paySources p{color:var(--ac-sub);margin:12px 0}
+.acPay .acPayQuotes{margin-top:clamp(60px,7.1vw,120px)}
+.acPayQuotes h3,.branchTitle{font-weight:500;font-size:clamp(1.51rem,2.55vw,2.8rem);line-height:1.42;letter-spacing:-.038em;margin-bottom:12px;text-wrap:balance}
+.acPayToolbar{margin-top:28px}
+.packagePairs,.packageSingles{border-top:1px solid #ffffff72}
+.packagePairs li,.packageSingles li{border-bottom:1px solid var(--ac-rule);display:grid;align-items:center;grid-template-columns:22% 39% 39%;padding:24px 0}
+.acPayQuotes h4{font-size:clamp(1.06rem,1.5vw,1.6rem);font-weight:500;margin:0;line-height:1.45;letter-spacing:-.02em}
+.acPayRate{display:flex;flex-direction:column;gap:4px;font-size:clamp(.81rem,1.06vw,1rem);line-height:1.55;color:var(--ac-sub)}
+.rateType{color:#ced8ff}
+.ratePrice{display:flex;align-items:baseline;gap:6px;color:var(--ac-fg);font-size:.87rem;margin:6px 0}
+.ratePrice b{font:450 clamp(1.74rem,2.7vw,3rem)/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.048em}
+.ratePrice svg{align-self:center;color:#a6adbf;transition:transform .23s}
+.acPayRate:hover .ratePrice,.acPayRate:hover svg{color:var(--ac-green)}
+.acPayRate:hover svg{transform:translate(2px,-2px)}
+.offerRest summary{color:var(--ac-green);padding:22px 0;font-size:1rem;line-height:1.7}
+.offerRest:not([open]){border-bottom:1px solid var(--ac-rule)}
+.packageSingles li{grid-template-columns:22% 78%}
+.packageSingles .acPayRate{display:grid;grid-template-columns:50% 50%;align-items:center}
+.packageSingles .ratePrice{grid-column:1;grid-row:1}
+.packageSingles .rateType{grid-column:2;grid-row:1}
+.roadStart{margin:clamp(32px,5vw,72px) 0 clamp(46px,6vw,85px);gap:4%;grid-template-columns:1fr 1fr}
+.roadStart>div{border-top:1px solid #ffffff50;padding-top:21px}
+.roadStart small{color:var(--ac-green);font-size:.93rem}
+.roadStart strong{display:block;font-weight:500;font-size:clamp(1.25rem,1.76vw,1.8rem);margin:13px 0 6px}
+.acPay .acPayPath{margin-top:32px}
+.acPayPath li .acPayStep{color:var(--ac-violet)}
+.acPayPath li{padding-block:clamp(23px,2.45vw,42px)}
+.acPayPath li p{align-self:center}
+@media(max-width:800px){
+ .payNumbers{gap:28px;grid-template-columns:1fr}
+ .payNumbers p{display:inline-block;margin-right:1em}
+ .payChart{max-width:100%}
+ .salaryCampus{margin-top:25px}
+ .payHeroNumber{margin:14px 0 12px}
+ .acPay .paySources{column-gap:19px}
+ .acPayPath h3{font-size:1.3rem}
+ .packagePairs li,.packageSingles li{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;align-items:start}
+ .acPayQuotes h4{grid-column:1/-1}
+ .packageSingles li{grid-template-columns:1fr}
+ .acPayRate,.ratePrice{font-size:clamp(.73rem,2.72vw,.93rem)}
+ .ratePrice{gap:4px}
+ .ratePrice b{font-size:clamp(1.18rem,5.65vw,1.85rem)}
+ .ratePrice svg{width:13px}
+ .offerRest summary{font-size:.92rem}
+}
+@media(max-width:520px){
+ .payNumbers p{display:block}
+ .acPayQuotes .rateType{letter-spacing:-.035em}
+ .acPayQuotes h4{font-size:1.13rem}
+ .roadStart{gap:18px;grid-template-columns:1fr}
+ .roadStart>div{padding-top:18px}
+ .roadStart strong{margin-top:8px}
+ .payBar{gap:9px 11px}
+ .payBar strong{font-size:.95rem}
+ .payBar small{font-size:.79rem}
+ .acPayRate{gap:3px}
+ .packageSingles .acPayRate{grid-template-columns:1fr 1fr}
+ .acPayRate>span:nth-child(3){letter-spacing:-.03em}
+ .acPay .acPayPath{margin-top:21px}
+}
+@media(max-width:374px){
+ .packagePairs .ratePrice svg{display:none}
+ .acPayRate{font-size:.72rem}
+ .payHeroNumber{font-size:3.9rem}
+}
+.acPayQuotes h3 span{display:inline-block}
+.acPayQuotes>p:first-of-type,.paySources details p,.acPay .acPayNote,.salaryCampus{text-wrap:pretty}
+.ratePrice{white-space:nowrap}
+.acPay .paySources a{color:#bdcaff}
+@media(max-width:520px){
+ .acPayRate{font-size:.81rem}
+ .acPayQuotes h3 span{display:block}
+ .acPay .packagePairs .rateType{font-size:clamp(.72rem,3.27vw,.8rem)}
+ .packagePairs .acPayRate>span:nth-child(3){font-size:clamp(.72rem,3.31vw,.8rem)}
+}
+@media(max-width:349px){
+ .packagePairs li{gap:14px 7px}
+ .packagePairs .acPayRate,.packagePairs .ratePrice{font-size:.735rem}
+ .packagePairs .ratePrice{gap:3px}
+ .packagePairs .ratePrice b{font-size:1.125rem}
+}

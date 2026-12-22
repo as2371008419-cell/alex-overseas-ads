@@ -1,0 +1,525 @@
+/* The scroll distance controls one camera and two reading positions. */
+:root{--guide:#111115;--lime:#c1ff44;--silver:#b6b6c1}
+.mast .openMenu{display:flex}
+@media(min-width:1011px){.mast .quickNav a{display:block}.mast .quickNav{gap:clamp(15px,1.5vw,32px);margin-right:.7vw}}
+@media(min-width:1011px) and (max-width:1140px){.mast .quickNav{gap:13px}.mast .quickNav a{font-size:.83rem}}
+.chapters nav a{font-size:1.05rem;padding:10px 0}
+.chapters nav a:nth-child(8),.chapters nav a:nth-child(11){border-top-color:#fff9;margin-top:18px}
+.chapters .menuHeading{position:sticky;top:-24px;background:#141416;z-index:1}
+.launch,.altOutlook,.guide{color:#f7f7f8;background:var(--guide)}
+.launch{position:relative}
+.stageSticky{--sky:0;--departure:0;--arrival:0;--exit:0}
+.launch[data-flight]{height:282svh}
+.launch[data-flight] .stageSticky{position:sticky;top:0;height:100svh}
+.launch[data-flight] .opening{height:100%}
+.launch .opening{background:#0b0b0d}
+.launch .cosmos{background:radial-gradient(ellipse 74% 69% at 50% 42%,#202025 0,#111115 54%,#0c0c0f 100%)}
+.launch .outlookMark{position:absolute;top:max(685px,calc(100svh + 60px));height:1px;width:1px}
+main .launch #market{scroll-margin:0}
+.slogan h1{font-size:clamp(3.5rem,min(8.8vw,12.75svh),10.5rem);font-weight:540;letter-spacing:-.062em}
+.slogan em{font-weight:560}
+.slogan p{color:#eaeaf0}
+.stageIndex{color:#aaaab4;letter-spacing:.055em;font:12px Arial}
+.opening .viewFilm i svg{animation:arrow 2.5s ease infinite}
+.opening .satellites,.opening .slogan,.opening .openingBottom{opacity:calc(1 - var(--departure));translate:0 calc(var(--departure) * 44px)}
+.opening .openingBottom{animation-name:deckArrive}
+@keyframes deckArrive{from{translate:0 20px}}
+.opening .satellites{scale:calc(1 - var(--departure) * .31);translate:0}
+.stageSticky[data-step=future] :is(.satellites,.openingBottom,.slogan){visibility:hidden}
+.field.playing:before{opacity:calc(1 - var(--sky))}
+.horizon{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;opacity:var(--sky);transform:translateY(calc((1 - var(--sky))*68% - 5% * var(--exit)))}
+.horizon i{position:absolute;top:19%;left:50%;width:140%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1.5px solid #dfedff;
+ background:radial-gradient(ellipse at 50% 0%,#9bbeff2b,transparent 22%),#0c0c0fd9;
+ box-shadow:0 0 3px 1px #dce6ff,0 0 12px 3px #acc5ffcf,0 0 58px 13px #9bb9f567,inset 0 0 9px 1px #c1dcff,inset 0 0 36px #8ea8ed87}
+.horizon:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101014,transparent 67%),radial-gradient(ellipse at 50% 21%,transparent 26%,#0f0f1366 58%,#101014 89%)}
+.outlookScene{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:105px var(--pad);min-height:85svh}
+.launch[data-flight] .outlookScene{position:absolute;inset:0;min-height:0;pointer-events:none;opacity:calc(var(--arrival) * (1 - var(--exit)));visibility:hidden}
+.launch[data-flight] [data-step=future] .outlookScene{visibility:visible}
+.outlookScene a{pointer-events:auto}
+.outlookHeadline{width:36%}
+.outlookCopy{width:32%;max-width:480px}
+.launch[data-flight] .outlookHeadline{translate:calc((var(--arrival) - 1)*18%) calc(var(--exit)* -9vh)}
+.launch[data-flight] .outlookCopy{translate:calc((1 - var(--arrival))*18%) calc(var(--exit)* -9vh)}
+.outlookScene h2{font-size:clamp(1.85rem,3.53vw,4.9rem);line-height:1.4;font-weight:500;margin:20px 0 0}
+.outlookHeadline h2 span{border-bottom:2px solid;white-space:nowrap}
+.outlookCopy .pullContent>div{font-size:1rem}
+.outlookCopy strong{font:500 clamp(3.4rem,5.5vw,6.8rem)/.98 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em}
+.outlookCopy p{margin:17px 0 0;line-height:1.86;font-size:clamp(.94rem,1.18vw,1.24rem);text-wrap:pretty}
+.refLink,.outlookMore,.toMentor,.mentorActions,.mentorActions a,.sectorControl,.sectorControl button,.sectorControl a{display:flex;align-items:center;gap:9px}
+.refLink{width:fit-content;color:#bdc7e5;font-size:.84rem;margin-top:22px;line-height:1.55}
+.refLink:hover,.toMentor:hover,.outlookMore:hover,.sectorControl a:hover{color:var(--lime)}
+.outlookMore{position:absolute;bottom:7%;left:50%;translate:-50% 0;font-size:.92rem;min-height:40px}
+.altOutlook .outlookHeadline,.launch:not([data-flight]) .outlookHeadline{width:46%}
+.altOutlook .outlookCopy,.launch:not([data-flight]) .outlookCopy{width:46%}
+.guide{background:radial-gradient(ellipse 58% 900px at 92% 600px,#1a1b29,transparent 95%),radial-gradient(ellipse 70% 20% at 0 45%,#131c20,transparent 95%),var(--guide)}
+.guidePart{padding-block:clamp(84px,8vw,143px)}
+.guidePart+.guidePart{border-top:1px solid #ffffff27}
+.guideHeading{display:grid;grid-template-columns:1.23fr .87fr;column-gap:9%;align-items:end}
+.guideHeading small,.sectorTitle small,.outlookHeadline small,.mentor small,.sampleIntro small,.guideInsight small{display:block;font:500 clamp(.94rem,1.17vw,1.1rem)/1.6 "Helvetica Neue",Arial,sans-serif;letter-spacing:.015em}
+.guideHeading small,.outlookHeadline small,.guideInsight small,.sectorTitle small{color:var(--lime)}
+.guideHeading small{grid-column:1/-1;margin-bottom:16px}
+.guideHeading h2,.sectorTitle h2,.sampleIntro h2,.mentor h2{font-size:clamp(2.1rem,4.1vw,4.45rem);font-weight:510;letter-spacing:-.05em;line-height:1.27;margin:0}
+.guideHeading p,.sectorTitle p,.mentor p,.sampleIntro p{font-size:clamp(1rem,1.3vw,1.22rem);color:#d1d2da;line-height:1.9;text-wrap:pretty}
+.demandStats,.guideInsight{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin-top:clamp(40px,6vw,86px)}
+.demandStats article,.guideInsight{border-top:1px solid #ffffff44;padding-top:32px}
+.demandStats h3{font-size:clamp(1.1rem,1.52vw,1.5rem);font-weight:490}
+.demandStats p,.refFoot,.guideInsight p,.jobListing p,.sectorFilm article p{color:#c1c2cc;line-height:1.87;font-size:clamp(.96rem,1.1vw,1.12rem)}
+.cityList,.demandBig{display:flex;align-items:baseline;gap:clamp(20px,2.6vw,48px);margin:30px 0;font-size:clamp(1.1rem,1.8vw,1.72rem);height:clamp(45px,5vw,80px)}
+.cityList b,.demandBig b{font-size:clamp(1.8rem,3.15vw,3.6rem);font-weight:500;letter-spacing:-.06em;line-height:1.3}
+.cityList small{font:italic 15px Arial;color:var(--silver);margin-right:8px}
+.demandBig b{font:500 clamp(3rem,5.2vw,6rem)/.92 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.07em;color:#dbe7ff}
+.refFoot{margin:35px 0 0;color:#a4a5b2;font-size:.9rem}
+.guideInsight h3{font-size:clamp(1.6rem,2.65vw,2.8rem);font-weight:500;letter-spacing:-.04em;line-height:1.4;margin-top:16px}
+.guideInsight p+p,.guideTrend{margin-top:16px}
+.guideInsight a{color:#c5cffe;border-bottom:1px solid #ffffff66}
+.rolesTabs{display:flex;gap:clamp(16px,3vw,44px);margin-top:clamp(38px,5vw,78px);border-bottom:1px solid #ffffff75}
+.rolesTabs button{padding:10px 0 20px;color:#b4b6c0;font-size:clamp(.95rem,1.25vw,1.12rem)}
+.rolesTabs [aria-pressed=true]{color:var(--lime);box-shadow:0 2px var(--lime)}
+.jobListing{display:grid;grid-template-columns:23% 1fr minmax(155px,19%);gap:5%;padding:26px 0;border-bottom:1px solid #ffffff32;align-items:center;transition:background .28s}
+.jobListing small{font-size:.86rem;color:#b4b6c0;display:block}
+.jobListing h3{font-size:clamp(1.5rem,2.35vw,2.24rem);letter-spacing:-.035em;font-weight:490;margin-top:6px}
+.jobListing strong{font-weight:540;font-size:1.09rem}
+.jobListing p{font-size:.96rem;margin-top:6px}
+.jobListing div:last-child{text-align:right}
+.jobListing div:last-child span{display:inline-flex;align-items:center;gap:6px;margin-bottom:7px}
+.jobListing:hover h3,.jobListing:hover span{color:var(--lime)}
+.toMentor{font-size:clamp(1.05rem,1.5vw,1.4rem);margin-top:45px;width:fit-content;border-bottom:1px solid;padding-bottom:7px}
+.mentor{position:relative;isolation:isolate;overflow:hidden;background:#151315;color:white;display:flex;align-items:center;min-height:90svh;padding:clamp(100px,12vw,210px) 0}
+.mentor img,.mentor:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:65% 50%}
+.mentor:before{content:"";z-index:-1;background:linear-gradient(90deg,#080808dd,#08080895 44%,#08080822 78%)}
+.mentor h2,.sampleIntro h2{margin:24px 0}
+.mentor p{margin-top:15px;color:white;max-width:27em}
+.mentorActions{gap:24px;margin-top:36px;flex-wrap:wrap}
+.mentorActions>a{border-bottom:1px solid;padding:8px 0;font-size:1.04rem}
+.sampleIntro{padding-top:clamp(72px,8vw,128px)}
+.sampleIntro p{color:var(--sub);max-width:35em}
+.sampleIntro+.caseIndex{margin-top:26px}
+@media(prefers-reduced-motion:no-preference){
+  :is(.guideHeading,[data-fade],.chapter,.caseHeading,.revision,.interviewBody,.closing .wrap)[data-arrived]{animation:land .85s cubic-bezier(.16,.68,.23,1) backwards}
+  .mentor[data-arrived] img{animation:develop 1.65s cubic-bezier(.16,.68,.23,1) backwards}
+}
+@keyframes land{from{opacity:.26;translate:0 44px}to{opacity:1;translate:0 0}}
+@keyframes develop{from{transform:scale(1.15);filter:brightness(.56)}to{transform:none;filter:none}}
+
+/* The category reel travels on the same native scroll as the surrounding text. */
+.sectorFilm{--gap:5vw;--card:min(54vw,104svh);background:radial-gradient(ellipse at 78% 52%,#292041,transparent 64%),#111117;position:relative}
+.sectorStage{position:relative;padding:100px var(--pad);background:radial-gradient(ellipse at 13% 97%,#21303b88,transparent 58%)}
+.sectorTitle h2{margin:18px 0 22px;font-size:clamp(1.8rem,3.48vw,4.4rem)}
+.sectorTitle p{font-size:clamp(.95rem,1.25vw,1.2rem);max-width:18em}
+.sectorRoute{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px var(--gap);align-items:center;position:relative}
+.sectorTitle{grid-column:1/-1}
+.sectorArt{overflow:hidden;position:relative;isolation:isolate;border-radius:10px;background:#22222c;width:100%;aspect-ratio:16/9}
+.sectorArt span{position:absolute;top:16px;left:16px;border-radius:24px;padding:7px 12px;font:500 .8rem Arial;color:#fff;background:#121219bd;backdrop-filter:blur(18px)}
+.sectorFilm article h3{font-size:clamp(1.42rem,2vw,2.37rem);font-weight:530;letter-spacing:-.035em;margin:20px 0 10px}
+.sectorFilm article p{margin-top:6px;max-width:46em;font-size:clamp(.94rem,1vw,1.1rem)}
+.sectorMobile,.sectorControl{display:none}
+.sectorFilm:not([data-horizontal]){height:auto!important}
+.sectorFilm[data-horizontal] .sectorStage{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:74px 0 78px;overflow:hidden;background:radial-gradient(ellipse at 12% 50%,#28272c 0%,transparent 54%),radial-gradient(ellipse at calc(100% - 85% * var(--progress,0)) 90%,#25203f 0%,transparent 56%),#101012}
+.sectorFilm[data-horizontal] .sectorRoute{width:max-content;display:flex;align-items:center;gap:var(--gap);flex:none;will-change:transform;touch-action:pan-y pinch-zoom}
+.sectorFilm[data-horizontal] .sectorTitle{padding-left:var(--pad);width:35vw;flex:none}
+.sectorFilm[data-horizontal] article{width:var(--card);flex:none}
+.sectorFilm[data-horizontal] .sectorArt{height:min(31vw,40svh);aspect-ratio:auto}
+.sectorFilm[data-horizontal] .sectorControl{display:flex;position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(14px,3.75svh,46px);gap:16px}
+.sectorControl button{width:42px;height:42px;border:1px solid #ffffff73;border-radius:50%;justify-content:center}
+.sectorControl button:disabled{opacity:.4;cursor:default}
+.sectorControl button:hover:not(:disabled){background:#fff;color:#121212}
+.sectorControl div{letter-spacing:.035em;font:500 13px Arial}
+.sectorControl i{height:1px;background:#ffffff40;flex:1;margin:0 16px}
+.sectorControl i:before{display:block;content:"";width:100%;height:1px;transform:scaleX(calc(.25 + var(--progress,0)*.75));transform-origin:left;background:var(--lime)}
+.sectorControl a{min-height:42px;font-size:.95rem}
+@media(max-width:1000px){
+  .cityList{gap:12px}.cityList small{margin-right:5px}
+  .guideHeading{column-gap:6%}
+  .sectorFilm[data-horizontal] .sectorTitle{padding-left:4.5vw}
+  .sectorFilm[data-horizontal] .sectorTitle h2{font-size:3.35vw}
+}
+@media(max-width:839px){
+  .outlookScene{display:block;padding:80px var(--pad) 110px;min-height:auto}
+  .outlookScene .outlookHeadline,.outlookScene .outlookCopy,.altOutlook .outlookScene .outlookHeadline,.altOutlook .outlookScene .outlookCopy,.launch:not([data-flight]) .outlookScene :is(.outlookHeadline,.outlookCopy){width:100%;max-width:none}
+  .launch[data-flight] .outlookHeadline{position:absolute;left:var(--pad);top:11%;width:calc(100% - 2 * var(--pad))}
+  .launch[data-flight] .outlookCopy{position:absolute;left:var(--pad);bottom:13%;width:calc(100% - 2 * var(--pad))}
+  .outlookCopy{margin-top:33px}
+  .outlookHeadline h2{font-size:clamp(1.65rem,4.05svh,2.7rem);margin-top:9px;line-height:1.21}
+  .outlookCopy strong{font-size:clamp(2.6rem,5.6svh,4.3rem)}
+  .outlookCopy p{font-size:clamp(.895rem,1.88svh,1.04rem);line-height:1.62;margin-top:10px}
+  .outlookCopy .refLink{margin-top:13px}
+  .outlookMore{bottom:4%}
+  .horizon i{width:max(150%,680px);top:30%}
+  .guidePart{padding-block:70px}
+  .guideHeading{display:block}
+  .guideHeading p{margin-top:19px;max-width:36em}
+  .demandStats,.guideInsight{grid-template-columns:1fr;gap:32px}
+  .jobListing{grid-template-columns:1fr auto;gap:18px;padding-block:24px}
+  .jobListing div:nth-child(2){grid-column:1/-1;grid-row:2}
+  .jobListing div:last-child{grid-row:1;grid-column:2}
+  .jobListing h3{font-size:1.35rem}
+  .jobListing strong{font-size:1rem}
+  .jobListing div:last-child span{font-size:.92rem}
+  .jobListing small{font-size:.8rem}
+  .mentor:before{background:linear-gradient(90deg,#0a0909ce,#0d090994)}
+  .sectorFilm{--gap:7vw;--card:min(83vw,68svh)}
+  .sectorFilm:not([data-horizontal]) .sectorRoute{grid-template-columns:minmax(0,1fr)}
+  .sectorFilm[data-horizontal] .sectorTitle{width:auto;position:absolute;top:0;left:0;padding-left:0}
+  .sectorFilm[data-horizontal] .sectorTitle h2,.sectorFilm[data-horizontal] .sectorTitle p{display:none}
+  .sectorFilm[data-horizontal] .sectorRoute{margin-left:calc((100vw - var(--card)) / 2);padding-top:42px}
+  .sectorFilm[data-horizontal] .sectorArt{height:min(62vw,34svh)}
+  .sectorFilm[data-horizontal] .sectorMobile{margin:0;font-weight:500;letter-spacing:0;font-size:.9375rem;color:var(--lime);display:block;position:absolute;top:max(84px,calc(50% - min(31vw,17svh) - 135px));left:calc((100vw - var(--card)) / 2)}
+  .sectorFilm[data-horizontal] .sectorTitle{display:none}
+  .sectorControl i{margin:0}
+  .sectorFilm[data-horizontal] .sectorControl{gap:10px}
+  .sectorControl a{font-size:.86rem;gap:4px}
+  .sectorControl button{width:37px;height:37px}
+  .sectorFilm article h3{margin:17px 0 7px}
+  .sectorFilm article p{font-size:.91rem;line-height:1.7}
+}
+@media(max-width:729px){
+  .stageIndex{display:none}
+  .slogan h1{font-size:clamp(2.55rem,min(14.3vw,7.3svh),4.45rem);line-height:1.12}
+  .slogan p{font-size:clamp(.8rem,3.75vw,.96rem);line-height:1.68}
+  .slogan em{margin-left:.08em}
+  .cityList{gap:7vw}
+  .cityList b{font-size:7.3vw}
+  .cityList small{font-size:12px}
+  .demandStats p,.refFoot,.guideInsight p,.jobListing p{font-size:.92rem;line-height:1.78}
+  .guideHeading h2,.sectorTitle h2,.sampleIntro h2,.mentor h2{font-size:clamp(1.88rem,7.35vw,2.7rem)}
+  .guideHeading p,.sampleIntro p,.mentor p{font-size:.962rem;line-height:1.8}
+  .mentorActions{gap:15px}
+  .mentorActions>a,.mentorActions button{font-size:.875rem}
+  .toMentor{font-size:.965rem}
+  .mentor img{object-position:56% 50%}
+}
+@media(max-width:379px){
+  .mentorActions{align-items:flex-start;flex-direction:column}
+  .cityList{gap:5vw}
+}
+@media(max-height:750px) and (min-width:840px){
+  .sectorFilm[data-horizontal] .sectorArt{height:33svh}
+  .sectorFilm article h3{margin:14px 0 6px}
+}
+@media(print){
+  .launch[data-flight],.launch[data-flight] .stageSticky,.sectorFilm[data-horizontal],.sectorFilm[data-horizontal] .sectorStage{position:static;height:auto!important}
+  .launch[data-flight] .outlookScene{opacity:1;position:static;visibility:visible}
+  .sectorFilm[data-horizontal] .sectorRoute{display:block;width:100%;transform:none!important}
+  .sectorFilm[data-horizontal] article{width:100%}
+  .sectorControl{display:none!important}
+}
+
+/* Exit the fixed scene while the market chapter rises into view. */
+.launch[data-flight]+.guide{margin-top:-55svh;position:relative;isolation:isolate;background-color:transparent;padding-top:10svh}
+.launch[data-flight]+.guide:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,#111115 41svh),radial-gradient(ellipse 54% 700px at 90% 670px,#24263755,transparent 95%);pointer-events:none}
+.launch[data-flight]+.guide .demand{position:relative}
+.launch[data-flight] .outlookMark{top:calc(100svh + 62px)}
+.stageSticky[data-step=future] .outlookMore{visibility:inherit}
+main section#sectors[data-horizontal]{scroll-margin-top:-62px}
+.sectorFilm[data-horizontal] article>:not(.sectorArt){opacity:calc(1 - var(--dim,0)*.9)}
+.sectorFilm[data-horizontal] .sectorArt{opacity:calc(1 - var(--dim,0)*.38)}
+.sectorFilm[data-horizontal] .sectorRoute{align-items:flex-start}
+.sectorFilm[data-horizontal] .sectorTitle{align-self:center}
+.payTypes,.practiceArchive>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin:40px 0 0}
+.payTypes>div,.practiceArchive{border-top:1px solid #ffffff3a;padding:25px 0}
+.payTypes dt,.practiceArchive h3{font-size:1.23rem;font-weight:540;letter-spacing:-.028em}
+.payTypes dd,.practiceArchive p{margin:12px 0 0;color:#c5c5cf;font-size:1rem;line-height:1.81}
+.practiceArchive{margin-top:32px;border-bottom:1px solid #ffffff3a}
+.practiceArchive summary{font-size:1rem;line-height:1.6}
+.practiceArchive>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 6vw}
+.practiceArchive small{display:block;margin-bottom:12px;color:var(--lime)}
+.practiceArchive p b{color:white;font-weight:480}
+@media(min-width:840px) and (max-height:750px){
+ .sectorFilm[data-horizontal] .sectorArt{height:min(42svh,calc(100svh - 404px))}
+ .outlookScene h2{font-size:min(3.5vw,6svh)}
+}
+@media(min-width:840px) and (max-height:660px){
+ .slogan h1{font-size:min(8.8vw,11svh)}
+ .slogan p{margin-top:9px;font-size:.945rem}
+ .outlookCopy p{font-size:.91rem;line-height:1.58;margin-top:12px}
+ .outlookCopy strong{font-size:3rem}
+ .outlookMore{bottom:4%}
+ .outlookCopy .refLink{margin-top:12px}
+ .sectorFilm article p{font-size:.875rem;line-height:1.55}
+ .sectorFilm article h3{font-size:1.38rem}
+ .sectorFilm[data-horizontal] .sectorArt{height:min(39svh,calc(100svh - 356px))}
+ .sectorFilm[data-horizontal] .sectorControl{bottom:12px}
+}
+@media(max-width:839px){
+ .payTypes,.practiceArchive>div{grid-template-columns:minmax(0,1fr);gap:0}
+ .payTypes div{padding:18px 0}
+ .payTypes dd,.practiceArchive p{font-size:.94rem}
+ .practiceArchive>div{row-gap:32px}
+ .guideHeading h2{max-width:16em}
+}
+@media(max-width:839px) and (max-height:749px){
+ .launch[data-flight] .outlookHeadline{top:calc(62px + 2.2svh)}
+ .launch[data-flight] .outlookHeadline h2{font-size:1.54rem}
+ .launch[data-flight] .outlookCopy{bottom:10%}
+ .launch[data-flight] .outlookCopy strong{font-size:2.18rem}
+ .launch[data-flight] .outlookCopy p{font-size:.82rem;margin-top:7px;line-height:1.5}
+ .launch[data-flight] .outlookMore{bottom:2%}
+ .launch[data-flight] .outlookCopy .refLink{font-size:.75rem;margin-top:9px}
+ .slogan h1{font-size:min(13vw,6.82svh)}
+ .slogan p{font-size:.845rem;margin-top:10px}
+ .sectorFilm[data-horizontal] .sectorMobile{top:84px}
+ .sectorFilm[data-horizontal] .sectorRoute{padding-top:49px}
+ .sectorFilm[data-horizontal] .sectorArt{height:min(56vw,29svh)}
+ .sectorFilm[data-horizontal] .sectorControl{bottom:14px}
+ .sectorFilm article p{line-height:1.65;font-size:.88rem}
+ .sectorFilm article h3{font-size:1.25rem}
+}
+@media(max-width:365px){
+ .slogan p{font-size:.8rem}
+ #services h2{font-size:1.75rem}
+ .launch[data-flight] .outlookCopy p{font-size:.805rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .outlookScene{min-height:auto}
+}
+
+/* Industry ads and the contact sheet */
+.sectorFilm .adTile{position:relative;overflow:hidden;width:100%;height:100%;isolation:isolate;background:#24242c}
+.sectorFilm .adTile img{margin:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sectorVisual{position:absolute;inset:0}
+.sectorFilm[data-horizontal] .sectorVisual{transform:translateX(calc(var(--delta,0)*-4.6%)) scale(calc(1 + var(--dim,0)*.105))}
+.sectorArt em{display:flex;align-items:center;gap:9px;position:absolute;bottom:14px;right:16px;background:white;border-radius:24px;color:#17171b;font:520 .84rem/1.4 "Helvetica Neue",Arial,sans-serif;padding:8px 14px;box-shadow:0 3px 15px #0003;pointer-events:none}
+.sectorArt span{font-family:inherit;font-size:.82rem;padding:7px 12px}
+.sectorOptions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.25vw,25px);margin:16px 0}
+.sectorOptions button{display:flex;align-items:center;gap:9px;color:#c3c4cf;line-height:1.4;font-size:clamp(.86rem,1.02vw,1.04rem);font-weight:480;white-space:nowrap;min-height:44px}
+.sectorOptions button .adTile{width:clamp(42px,4.8vw,75px);height:clamp(32px,3.05vw,46px);border-radius:5px;opacity:.68;transition:opacity .25s}
+.sectorOptions button:hover{color:white}.sectorOptions button[aria-pressed=true]{color:var(--lime)}
+.sectorOptions button[aria-pressed=true] .adTile{outline:2px solid var(--lime);outline-offset:2px;opacity:1}
+.sectorOptions button:hover .adTile{opacity:1}
+.sectorFilm article .sectorCaption h3{font-size:clamp(1.27rem,1.72vw,2.05rem);font-weight:520;line-height:1.42;margin:0}
+.sectorFilm article .sectorCaption p{line-height:1.76;letter-spacing:0}
+.sectorMetric{display:flex;align-items:center;gap:11px;color:#c1c2cd;font-size:.88rem;line-height:1.45;margin-top:14px}
+.sectorMetric b{color:var(--lime);font-weight:500}
+.sectorMetric small{margin-left:auto;font-size:.78rem;color:#adaebb}
+.sectorFilm .sectorBrowse{width:auto;border-radius:40px;display:inline-flex;padding:0 17px;gap:8px;align-items:center;font-size:.87rem;line-height:1.3;white-space:nowrap}
+.sectorTitle .sectorBrowse{margin-top:22px;min-height:43px;border:1px solid #ffffff70}
+.sectorFilm[data-horizontal] .sectorTitle .sectorBrowse{display:none}
+.sectorControl a{gap:0}
+.sectorControl a svg{margin-left:8px}
+.sectorIndex{position:fixed;background:#15151bed;backdrop-filter:blur(25px);color:white;border:1px solid #ffffff33;width:min(960px,92vw);border-radius:18px;max-height:88svh;height:auto;overscroll-behavior:contain}
+.sectorIndex[open]{display:block}
+.sectorIndex>div{padding:0 clamp(17px,3.3vw,36px) 30px}
+.sectorIndex header{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;padding:19px 0 14px;z-index:2;background:#17171b}
+.sectorIndex header h3{font-weight:500;font-size:clamp(1.2rem,2.4vw,1.68rem);line-height:1.4;letter-spacing:-.04em}
+.sectorIndex header button{display:grid;place-items:center;border:1px solid #ffffff70;width:37px;height:37px;border-radius:50%}
+.sectorTiles{display:grid;grid-template-columns:1fr 1fr;gap:23px 4%}
+.sectorTiles h4{font-weight:480;font-size:.94rem;color:var(--lime);margin:0 0 13px;padding-top:16px;border-top:1px solid #ffffff3a}
+.sectorTiles section>div{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.sectorTiles button{font-size:.86rem;text-align:left}
+.sectorTiles button .adTile{height:auto;aspect-ratio:2.22;border-radius:6px;margin-bottom:6px}
+.sectorTiles button .adTile img{position:absolute;inset:0}
+.sectorTiles button:hover .adTile{outline:2px solid var(--lime)}
+.sectorTiles button:hover{color:var(--lime)}
+body:has(.sectorIndex[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .sectorVisual .adTile{animation:artIn .5s cubic-bezier(.22,.6,.22,1)}
+ @keyframes artIn{from{opacity:.25;transform:scale(1.06)}}
+}
+@media(min-width:840px){
+ .sectorFilm[data-horizontal] .sectorArt{height:min(31vw,40svh,calc(100svh - 426px))}
+ .sectorFilm[data-horizontal] .sectorRoute{padding-top:6px}
+}
+@media(min-width:840px) and (max-height:694px){
+ .sectorFilm[data-horizontal] .sectorArt{height:min(30vw,calc(100svh - 370px))}
+ .sectorOptions{margin:9px 0 10px}
+ .sectorMetric{margin-top:6px;font-size:.82rem}
+ .sectorFilm article .sectorCaption p{line-height:1.55;font-size:.865rem}
+ .sectorFilm article .sectorCaption h3{font-size:1.18rem}
+ .sectorOptions button .adTile{max-height:32px}
+ .sectorFilm[data-horizontal] .sectorControl{bottom:10px}
+}
+@media(min-width:840px) and (max-width:1060px){
+ .sectorOptions button{gap:6px;font-size:.8rem}
+ .sectorOptions button .adTile{width:35px;height:29px}
+ .sectorOptions{column-gap:6px}
+}
+@media(max-width:839px){
+ .sectorFilm[data-horizontal] .sectorArt{height:min(51vw,34svh)}
+ .sectorFilm[data-horizontal] .sectorMobile{top:max(86px,calc(50% - min(25.5vw,17svh) - 150px))}
+ .sectorFilm[data-horizontal] .sectorRoute{padding-top:76px}
+ .sectorOptions{gap:10px;margin:14px 0 16px}
+ .sectorOptions button{font-size:clamp(.765rem,3.2vw,.94rem);gap:8px;flex-direction:column}
+ .sectorOptions button .adTile{width:100%;height:clamp(32px,9vw,58px)}
+ .sectorFilm article .sectorCaption h3{font-size:clamp(1.1rem,4.55vw,1.55rem)}
+ .sectorFilm article .sectorCaption p{font-size:.9rem;line-height:1.65}
+ .sectorMetric{font-size:.81rem;margin-top:12px}
+ .sectorArt span{font-size:.72rem;left:10px;top:10px;padding:5px 9px}
+ .sectorArt em{right:10px;bottom:10px;font-size:.7rem;padding:6px 10px}
+ .sectorFilm .sectorBrowse{padding:0 12px;font-size:.8rem;gap:5px}
+ .sectorControl a{gap:0}
+ .sectorControl a svg{margin-left:4px}
+ .sectorIndex{width:min(94vw,560px)}
+ .sectorTiles{grid-template-columns:1fr}
+ .sectorIndex header{padding-top:14px}
+}
+@media(max-width:560px){
+ .sectorControl a span{display:none}
+ .sectorControl div{font-size:.75rem}
+ .sectorFilm[data-horizontal] .sectorControl{gap:9px}
+}
+@media(max-width:839px) and (max-height:740px){
+ .sectorFilm[data-horizontal] .sectorMobile{top:77px}
+ .sectorFilm[data-horizontal] .sectorArt{height:min(49vw,26svh)}
+ .sectorFilm[data-horizontal] .sectorRoute{padding-top:58px}
+ .sectorOptions{margin:10px 0 12px}
+ .sectorOptions button .adTile{max-height:37px}
+ .sectorMetric{margin-top:8px}
+ .sectorFilm article .sectorCaption p{font-size:.85rem;line-height:1.55}
+ .sectorFilm article .sectorCaption h3{font-size:1.1rem}
+}
+@media(max-width:366px){
+ .sectorFilm[data-horizontal] .sectorControl{gap:6px}
+ .sectorFilm .sectorControl .sectorBrowse{padding:0 9px;font-size:.75rem}
+ .sectorControl .sectorBrowse svg{display:none}
+ .sectorControl button{width:34px;height:34px}
+ .sectorOptions button{font-size:.72rem}
+ .sectorControl a{font-size:.8rem}
+}
+.sectorControl>*:not(i){flex:none;white-space:nowrap}
+.sectorControl a{gap:0}
+.sectorControl a span{display:inline}
+#demand .guideHeading h2,#salary .guideHeading h2,#path .guideHeading h2{text-wrap:balance}
+@media(max-width:560px){
+ .sectorControl a span{display:none}
+ .sectorControl i{display:none}
+ .sectorFilm[data-horizontal] .sectorControl{justify-content:space-between;left:5vw;right:5vw;gap:4px}
+ .sectorControl a{font-size:.85rem}
+ .sectorFilm .sectorControl .sectorBrowse{font-size:.78rem;padding:0 11px}
+}
+@media(max-width:366px){
+ .sectorFilm .sectorControl .sectorBrowse{padding:0 8px}
+ .sectorControl a svg{width:12px;margin-left:2px}
+ .sectorControl div{font-size:.68rem}
+ .cityList{gap:15px}
+ .cityList b{font-size:1.62rem}
+ .cityList small{margin-right:4px}
+}
+
+.sectorFilm:not([data-horizontal]) article{scroll-margin-top:88px}
+@media(min-width:620px) and (max-height:544px){
+ .sectorFilm:not([data-horizontal]) .sectorRoute{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sectorFilm:not([data-horizontal]) .sectorOptions{gap:7px}
+ .sectorFilm:not([data-horizontal]) .sectorOptions button{flex-direction:column;gap:7px;font-size:.77rem}
+ .sectorFilm:not([data-horizontal]) .sectorOptions .adTile{width:100%;height:37px}
+}
+
+/* Site soundtrack, first-screen film link and closing actions */
+.mast .quickNav{margin-right:0}
+.mast .soundtrack[aria-pressed=true] .soundBars{color:var(--lime)}
+.mast.paperNav .soundtrack[aria-pressed=true] .soundBars{color:#466308}
+.openingTrailer{display:inline-flex;height:43px;padding:4px 16px 4px 5px;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #ffffff50;border-radius:30px;background:#16171a9e;backdrop-filter:blur(10px)}
+.openingTrailer i{display:grid;place-items:center;border-radius:50%;width:32px;height:32px;background:#fff;color:#111;padding-left:2px;transition:background .23s}
+.openingTrailer span{color:#cacaD0;font:13px/1 Arial}
+.openingTrailer:hover i{background:var(--lime)}
+.openingTrailer:hover{transform:translateY(-2px)}
+.openingBottom a.viewFilm{gap:0}
+.openingBottom a.viewFilm b{font-weight:inherit}
+.openingBottom a.viewFilm i{margin-right:8px}
+.filmEnd,.filmEnd div{display:flex;align-items:center;justify-content:center}
+.filmEnd{position:absolute;inset:0;flex-direction:column;gap:clamp(15px,4vh,36px);color:white;background:linear-gradient(#091625a6,#070f1ce0),url("/sunset.webp") 70% center/cover no-repeat}
+.filmEnd h2{color:#fff;margin:0;font-size:clamp(1.15rem,3.3vw,2.8rem)}
+.filmEnd div{gap:10px}
+.filmEnd :is(a,button){color:#fff;padding:.72em 1.22em;font-size:clamp(.76rem,1.42vw,1rem);border-radius:32px;border:1px solid #fff7}
+.filmEnd a:first-child{background:var(--lime);color:#111;border-color:var(--lime)}
+.filmEnd :is(a,button):hover{color:#111;background:#fff}
+@media(min-width:1011px) and (max-width:1240px){
+  .mastInner{gap:9px}
+  .mast .quickNav{gap:1.2vw}
+  .mast .quickNav a{font-size:13px}
+  .mast .askAlex{padding-inline:14px}
+}
+@media(max-width:1010px){
+  .mast .askAlex{margin-left:0}
+  .mast .soundtrack{margin-left:auto}
+}
+@media(max-width:729px){
+  .openingBottom a.viewFilm b{display:none}
+  .openingTrailer{height:37px;font-size:.83rem;padding:3px 10px 3px 4px;gap:6px}
+  .openingTrailer i{width:28px;height:28px}
+  .openingTrailer span{font-size:.72rem}
+  .film{width:calc(100vw - 12px);max-width:none}
+}
+@media(max-width:405px){
+  .openingTrailer span,.mast .askAlex svg{display:none}
+  .mastInner{gap:5px}
+  .mast .brand strong{font-size:.76rem}
+  .mast .brand{gap:5px}
+  .mast .askAlex{font-size:.78rem;padding-inline:11px}
+  .openingBottom a.viewFilm{font-size:.8rem}
+  .openingBottom a.viewFilm i{margin-right:5px}
+  .filmEnd div{gap:5px}
+  .filmEnd :is(a,button){padding:.68em .94em}
+}
+@media(max-width:355px){
+  .mast .brand strong{display:none}
+  .openingBottom :is(.viewFilm i,.motionKeys button){width:31px;height:31px}
+  .openingTrailer{font-size:.76rem;gap:5px;padding-right:7px}
+}
+
+dialog.portraitFilm{width:min(96vw,49svh);max-width:none}
+.portraitFilm video{aspect-ratio:9/16}
+.portraitFilm .filmEnd h2{text-align:center;font-size:clamp(17px,4.4vw,25px);max-width:90%}
+.portraitFilm .filmEnd div{flex-direction:column;gap:13px}
+.portraitFilm .filmEnd :is(a,button){font-size:15px;padding:11px 32px;min-width:150px;text-align:center}
+@media (min-width:385px) and (max-width:1010px){
+ .mast .soundtrack{width:66px;gap:5px}
+ .mast .soundtrack .soundLabel{display:inline;font-size:12px}
+}
+@media (min-width:385px) and (max-width:450px){
+ .mast .askAlex svg{display:none}
+ .mast .brand strong{font-size:.77rem}
+ .mast .mastInner{gap:5px}
+}
+
+/* WeChat contact */
+.contact .qr.ready{display:block;width:min(100%,260px);height:auto;aspect-ratio:1;margin:17px auto 2px;overflow:hidden;border-radius:16px}
+.contact .qr.ready img{display:block;width:100%;height:auto;user-select:auto;-webkit-touch-callout:default}
+.contact .saveQR{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:1rem;color:inherit;line-height:1.4;min-height:44px;text-decoration:underline;text-decoration-color:#8889;text-underline-offset:4px}
+.contact .saveQR:hover{text-decoration-color:currentColor}
+.contact .example{user-select:text}
+@media(max-height:750px){
+ .modalInner .contact{padding-block:19px}
+ .contact .qr.ready{width:min(100%,226px);margin-top:12px}
+ .contact .example{padding:11px 15px;line-height:1.5}
+ .contact .pill{margin-top:12px}
+}
+/* A single selection box tracks the growing text aperture. */
+.pullFrame{position:relative;--lead:0ms;--drag:1020ms;--accent:var(--lime);--margin:13px}
+.pull-hero{width:fit-content;max-width:100%;margin-inline:auto;--lead:100ms;--drag:1270ms;--accent:#ff643f}
+.pull-answer{--lead:175ms}
+.pullRail{display:none;pointer-events:none;position:absolute;inset:calc(-1 * var(--margin));color:var(--accent);z-index:2}
+.pullBounds{position:absolute;top:0;left:0;width:100%;height:100%;box-sizing:border-box;border:1.5px solid currentColor;background:color-mix(in srgb,currentColor 5%,transparent)}
+.pullBounds b{position:absolute;width:9px;height:9px;border:1px solid currentColor;background:#101116;translate:-50% -50%}
+.pullBounds b:nth-child(1){left:0;top:0}
+.pullBounds b:nth-child(2){left:100%;top:0}
+.pullBounds b:nth-child(3){left:0;top:100%}
+.pullBounds b:nth-child(4){left:100%;top:100%;background:currentColor}
+.pullBounds svg{width:23px;height:27px;position:absolute;left:100%;top:100%;translate:0 1px;filter:drop-shadow(0 1px 3px #0007)}
+@keyframes pullOpen {
+ 0%,8%{clip-path:inset(0 100% 100% 0)}
+ 42%{clip-path:inset(-5px 35% 65% -5px)}
+ 78%,100%{clip-path:inset(-16px)}
+}
+@keyframes pullTrace {
+ 0%{width:3px;height:3px;opacity:0}
+ 8%{width:3px;height:3px;opacity:1}
+ 42%{width:65%;height:35%;opacity:1}
+ 78%,86%{width:100%;height:100%;opacity:1}
+ 100%{width:100%;height:100%;opacity:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pull-hero h1>span,.pull-hero p,#demand .pull-demand .guideHeading[data-arrived]{animation:none}
+ .launch[data-flight] .stageSticky:not([data-unfold]) .pullFrame:not(.pull-hero)>.pullContent{visibility:hidden}
+ :is(.pull-hero,.launch[data-flight] [data-unfold] .outlookScene .pullFrame,.launch:not([data-flight]) .outlookScene[data-in-view] .pullFrame,.altOutlook .outlookScene[data-in-view] .pullFrame,.pull-demand[data-in-view])>.pullContent{
+    animation:pullOpen var(--drag) cubic-bezier(.25,.55,.2,1) var(--lead) backwards
+ }
+ :is(.pull-hero,.launch[data-flight] [data-unfold] .outlookScene .pullFrame,.launch:not([data-flight]) .outlookScene[data-in-view] .pullFrame,.altOutlook .outlookScene[data-in-view] .pullFrame,.pull-demand[data-in-view])>.pullRail{display:block}
+ .pullBounds{animation:pullTrace var(--drag) cubic-bezier(.25,.55,.2,1) var(--lead) both}
+}
+@media(max-width:729px){
+ .pullFrame{--margin:7px}
+ .pull-hero{margin-inline:0}
+ .pullBounds svg{width:17px;height:21px;translate:-3px 1px}
+ .pullBounds b{width:7px;height:7px}
+}
+@media print{.pullRail{display:none!important}.pullContent{visibility:visible!important;animation:none!important}}
