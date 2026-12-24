@@ -34,7 +34,7 @@ export default function OrbitHero({watch}:{watch:()=>void}){
         <h1>海外广告投放<wbr/><span>职业陪跑</span></h1>
         <p>从看懂第一条海外广告开始，<span>我陪你准备实习与校招。</span></p>
         <div className="actions">
-          <a className="pill blue" href="#resume">看简历与面经</a>
+          <a className="pill blue" href="#services">看陪跑示范</a>
           <button className="watch" title="观看 96 秒求职漫剧《渡海录》" onClick={watch}>看《渡海录》<i><Play size={11} strokeWidth={1.6} fill="currentColor"/></i></button>
         </div>
       </div>

@@ -11,8 +11,8 @@ const folder=path.join(site,'docs')
 const title='Alex的海外投放陪跑'
 const publicDir=path.join(folder,'assets')
 const files=fs.readdirSync(publicDir,{recursive:true,withFileTypes:true}).filter(d=>d.isFile()&&!d.name.startsWith('.')).map(d=>path.relative(publicDir,path.join(d.parentPath,d.name)).replaceAll(path.sep,'/'))
-const head='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="海外投放值得入行吗？跟 Alex 看市场需求、岗位薪资、成长路线、薪资结构、投放品类和招聘公司，再了解面向大学生的实习与正职陪跑、教学案例和收费。"><title>'+title+'</title><link rel="icon" href="./assets/mark.svg">'
-const style=['globals.css','Flight.css','Comp.css'].map(name=>fs.readFileSync(path.join(site,'app',name),'utf8')).join('\n').replace(/url\((['"]?)\//g,'url($1./assets/')
+const head='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="第一份工作，试试海外投放。和 Alex 了解 16 个品类，按城市对比实习、校招和社招的薪资与要求，看简历、投放、面试和 Offer 陪跑实例。"><title>'+title+'</title><link rel="icon" href="./assets/mark.svg">'
+const style=['globals.css','Flight.css','Comp.css','Launchpad.css'].map(name=>fs.readFileSync(path.join(site,'app',name),'utf8')).join('\n').replace(/url\((['"]?)\//g,'url($1./assets/')
 const prefix='./assets/'
 const sources=new Set(files.map(f=>prefix+f))
 const known=/(['"`])\/(?!\/)([A-Za-z0-9_./-]+)\1/g
@@ -40,12 +40,13 @@ async function bundle(server){
   return target.exports
 }
 async function main(){
-  const slides=['sectors1.webp','sectors2.webp','sectors3.webp','sectors4.webp','desk.webp','audition-mobile.jpg','wechat.png'].map(file=>prefix+file)
+  const slides=['sectors1.webp','sectors2.webp','sectors3.webp','sectors4.webp','dawn.webp','audition-mobile.jpg','wechat.png'].map(file=>prefix+file)
   for(const src of slides)assert(sources.has(src),'Missing carousel image '+src)
   const [rendered,script]=await Promise.all([bundle(true),bundle(false)])
-  assert(rendered.includes('id="resume"')&&rendered.includes('id="interview"')&&rendered.includes('id="practice"'))
+  assert(['demand','sectors','hiring','services','plans'].every(id=>rendered.includes('id="'+id+'"')))
   const body='<div id="root">'+rendered+'</div>'
-  const doc=head+'<link rel="stylesheet" href="./style.css"></head><body>'+body+'<script defer src="./site.js"></script></body></html>'
+  const revision=require('node:crypto').createHash('sha256').update(script).update(style).digest('hex').slice(0,10)
+  const doc=head+'<link rel="stylesheet" href="./style.css?v='+revision+'"></head><body>'+body+'<script defer src="./site.js?v='+revision+'"></script></body></html>'
   new Script(script)
   for(const src of slides){
     assert(script.includes(src)||style.includes(src),'Carousel image is not linked: '+src)

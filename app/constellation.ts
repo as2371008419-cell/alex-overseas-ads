@@ -177,9 +177,9 @@ export function startField(host:HTMLElement,ready:()=>void){
     const pull=ease(0,.44,progress)
     const fly=ease(.78,1,progress)
     const r=r0*dpr*(1+.028*sin(time*1.3)+.14*wave)*(1-.68*pull)*(1-.94*fly)
-    const cx=(w*.5+px*.036*r0+w*fly*.325)*dpr
+    const cx=(w*(.5+(w>=840?.207:0)*(1-pull))+px*.036*r0+w*fly*.325)*dpr
     const y0=(cy+py*.045*r0+(h*(w<840?.392:.515)-cy)*pull-h*fly*(w<840?.107:.204))*dpr
-    const base=dpr*clamp(r0/210,.51,1.5)*(1-.24*pull)*(1-.68*fly)
+    const base=dpr*clamp(r0/208,.57,1.5)*(1-.24*pull)*(1-.68*fly)
     const burst=.11*sin(pull*PI)+.125*pull
 
     const t=time*.64
@@ -199,8 +199,8 @@ export function startField(host:HTMLElement,ready:()=>void){
         if(z<0&&xx*xx+yy*yy<.99)continue
         const d=1/(1-.09*z)
         const sx=cx+xx*r*d*sprawl,sy=y0-yy*r*d*sprawl
-        const g=k===4?.51:.97,b=k===4?.24:k===3?.56:1
-        dot(sx,sy,base*(3.1+3.7*peak),0,1,g,b,(z>0?.26:.1)+.68*peak)
+        const g=k===4?.62:.89,b=1
+        dot(sx,sy,base*(3.0+3.7*peak),0,k===4?.57:.78,g,b,(z>0?.26:.1)+.68*peak)
         if(trail>.9986){dot(sx,sy,base*21,0,1,g,b,1.5);dot(sx,sy,base*89,6,1,g,b,.54)}
         continue
       }
@@ -217,7 +217,7 @@ export function startField(host:HTMLElement,ready:()=>void){
       if(scatter){
         const near=clamp(.6+Z*.52)
         const edge=clamp(1-(Math.abs(sy-y0)/r0/dpr-1)*.5)
-        const power=(.105+.72*near)*(.5+.5*sparkle)*edge
+        const power=(.08+.49*near)*(.42+.46*sparkle)*edge
         const shapeSize=kind?(8.6+near*6.9):4.6
         dot(sx,sy,size*shapeSize,glyph,.96,.98,1,power)
         if(kind&&s>1.35)dot(sx,sy,size*38,6,.8,.87,1,power*.26)
@@ -231,7 +231,7 @@ export function startField(host:HTMLElement,ready:()=>void){
       const heat=sin(x*4.6+t)+sin(y*6.8-t*.62)+sin(z*6+t*.4)
       const lime=clamp((heat-.25)*.89),amber=clamp((-heat-.94)*.92)
       const power=(.32+.58*sparkle+.26*ph)*(.17+front)
-      const red=.94-.08*lime,green=.965-.42*amber,blue=1-.69*lime-.66*amber
+      const red=.58+.3*lime-.27*amber,green=.79+.12*lime-.23*amber,blue=1
       dot(sx,sy,size*(kind?11.4:6.12),glyph,red,green,blue,power)
       if(ph>.82&&Z>-.1)dot(sx,sy,size*(40+ph*19),6,red,green,blue,power*.155)
     }
@@ -276,8 +276,8 @@ export function startField(host:HTMLElement,ready:()=>void){
     if(w<1||h<1)return
     dpr=min(devicePixelRatio||1,2,sqrt(renderer.limit/(w*h)))
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
-    r0=min(w*(w<730?.356:.245),h*(w<730?.204:.24))
-    cy=h*(w<730?.354:.397)
+    r0=min(w*(w<840?.319:.178),h*(w<840?.158:.287))
+    cy=h*(w<840?.296:.497)
     scroll()
   }
   function track(e:PointerEvent){

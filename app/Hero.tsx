@@ -26,7 +26,7 @@ export default function Hero({watch}:{watch:()=>void}){
       <h1>海外广告投放<span>职业陪跑</span></h1>
       <p>我是 <b>Alex</b>，陪你准备实习和校招。<br/>一起拆解海外广告，改简历，练面试。</p>
       <div className="actions">
-        <a className="pill" href="#resume">看简历与面经</a>
+        <a className="pill" href="#services">看陪跑示范</a>
         <button className="watch" title="观看 96 秒求职漫剧《渡海录》" onClick={watch}><i><Play size={11} strokeWidth={1.6} fill="currentColor"/></i>看《渡海录》</button>
       </div>
     </div>

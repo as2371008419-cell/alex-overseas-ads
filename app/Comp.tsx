@@ -1,13 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import PayData from "./PayData"
-import PayOffers from "./PayOffers"
+import {Plus,ArrowRight} from "lucide-react"
+import {groups,Tile} from "./SectorCatalog"
 
 const paths=[
   ["用户增长","喜欢分析数据","新用户第二天还跑吗？","学会分析留存，试着设计一次打卡提醒，比较两组用户一周后的跑步次数。"],
   ["产品经理","喜欢琢磨体验","为什么有人注册完就走？","找几位同学试用，观察他们在哪一步卡住，画出更简单的首次跑步流程。"],
-  ["GTM 市场进入策略","喜欢研究市场","去日本，先把产品推给谁？","访谈当地跑者，比较竞品定价，再选第一批目标用户、卖点和上线渠道。"],
+  ["市场进入策略（GTM）","喜欢研究市场","去日本，先把产品推给谁？","访谈当地跑者，比较竞品定价，再选第一批目标用户、卖点和上线渠道。"],
   ["创意策略","喜欢做内容","哪一句话能让人停下来？","同一条视频换两个开头，分别讲减压和备赛，看哪个带来的试用更多。"],
   ["投放负责人","喜欢做决策","下个月的钱往哪里投？","按国家和渠道比较每位付费用户的成本，再写一份预算分配方案，带团队验证。"]
 ]
@@ -65,38 +65,29 @@ function Breakdown() {
   </div>
 }
 
-export default function Comp() {
-  return <>
-    <section id="salary" className="wrap guidePart acPay">
-      <div className="guideHeading"><small>03　/　Salary</small><h2>做海外投放，<br/>一个月能拿多少？</h2><p>先看不同年限的平均月薪，再对比大厂的校招和社招年包。</p></div>
-      <PayData/>
-      <PayOffers/>
-    </section>
-    <section id="path" className="wrap guidePart acPay">
-      <div className="guideHeading"><small>04　/　Career path</small><h2>从投放出发，<br/>还有哪些路？</h2><p>以同一款跑步 App 为例，看看投放经验怎么用在增长、产品、GTM、创意和团队管理上。</p></div>
-      <div className="roadStart" data-fade="">
-        <div><small>第一步　/　实习生</small><strong>跟一条广告</strong><p>看花了多少钱，带来多少人下载、试用。</p></div>
-        <div><small>第二步　/　投放优化师</small><strong>独立管一个渠道</strong><p>试不同广告，找到更愿意付费的人群。</p></div>
+export function Career(){
+  const [idx,pick]=useState(0)
+  const [role,like,question,task]=paths[idx]
+  return <section className="deck career" id="path">
+    <div className="eyeline">04　/　发展方向</div>
+    <h2 className="display">学会投放之后，<br/>你的选择更多了。</h2>
+    <p className="subline">实习先跟一条广告，转正后逐步独立负责一个渠道。再往后，同一款跑步 App，可以让你练五种能力。</p>
+    <div className="careerGrid">
+      <div className="careerOptions">
+        {paths.map(([name],i)=><button key={name} onClick={()=>pick(i)} aria-pressed={idx===i}>{name}<ArrowRight size={19}/></button>)}
       </div>
-      <h3 className="branchTitle">同一款产品，五种不同的工作。</h3>
-      <ol data-fade="" className="acPayPath">
-        {paths.map(([role,interest,question,practice],i)=>
-          <li key={role}>
-            <span className="acPayStep">0{i+1}</span>
-            <div><small>{interest}</small><h3>{role}</h3></div>
-            <p><b>{question}</b>{practice}</p>
-          </li>)}
-      </ol>
-      <p className="acPayNote">GTM 是 Go-to-Market 的缩写，负责产品怎么进入一个市场。想转方向，可以先选一个问题做成小项目，在面试里展示新能力。</p>
-    </section>
-    <section id="structure" className="wrap guidePart acPay">
-      <div className="guideHeading"><small>05　/　Pay structure</small><h2>写着 14 薪，一定能拿满吗？</h2><p>如果 12 薪固定，另 2 薪看绩效，奖金发一半就相当于拿 13 薪。拖动下面的滑块，算算自己的 Offer。</p></div>
-      <dl className="payTypes" data-fade="">
-        <div><dt>实习看日薪</dt><dd>每天 200 元，出勤 20 天就是 4,000 元。</dd></div>
-        <div><dt>校招看保底</dt><dd>固定月薪乘以保证发放的月数，再问清试用期工资。</dd></div>
-        <div><dt>社招看浮动</dt><dd>问清绩效、提成和项目奖各按什么算、何时发。</dd></div>
-      </dl>
+      <div className="careerArt" aria-live="polite"><Tile src={groups[1].src} index={2} label="跑者查看配速"/>
+        <div key={role}><small>{like}　/　{role}</small><h3>{question}</h3><p>{task}</p></div>
+      </div>
+    </div>
+  </section>
+}
+
+export function PayDetails(){
+  return <div className="deck takeHome acPay" id="structure">
+    <details><summary><div><small>算一算你的 Offer</small><h3>写着 14 薪，一定能拿满吗？</h3></div><Plus/></summary>
+      <p>比如月薪 12,000 元、保底 12 薪，另外 2 薪看绩效。如果奖金只发一半，全年税前就是 15.6 万元。试试下方的滑块。</p>
       <Breakdown/>
-    </section>
-  </>
+    </details>
+  </div>
 }

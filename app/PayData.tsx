@@ -33,21 +33,21 @@ export default function PayData(){
   return <div data-fade="" className="salaryData">
     <div className="payNumbers">
       <div>
-        <h3>市场样本平均月薪</h3>
+        <h3>样本平均月薪（按报价中点）</h3>
         <div className="payHeroNumber"><sup>¥</sup>{money(all.mean)}</div>
-        <p>月薪中位数 ¥{money(all.median)}</p>
+        <p>月薪中点的中位数 ¥{money(all.median)}</p>
         <p>{cities} 个城市 · {all.count} 条海外投放招聘</p>
       </div>
       <div className="payChart">
-        <h3>按工作年限看平均月薪</h3>
+        <h3>分年限看平均月薪</h3>
         {groups.map(({years,count,mean})=><div className="payBar" key={years}>
           <strong>{years}</strong><small>{count} 条</small><b>¥{money(mean)}</b>
           <div aria-hidden="true"><i style={{width:(mean/Math.max(...groups.map(g=>g.mean))*100)+'%'}}/></div>
         </div>)}
       </div>
     </div>
-    <p className="salaryCampus"><b>应届看这里。</b>上海两份游戏投放招聘里，智多互娱开出 9,000–13,000 元/月，柚子互娱管培生开出 16,000–22,000 元/月。</p>
-    <p className="acPayNote">2026 年 12 月整理自 BOSS 直聘。每条招聘取月薪上下限的中点，再算平均值。各档来自不同岗位，实际收入和涨薪因人而异。</p>
+    <p className="salaryCampus"><b>应届参考。</b>深圳的两份品牌出海校招中，拓觅未来标注每月 6,000–10,000 元，正浩创新标注 14,000–17,000 元。下方按城市和品类可以查到各自的英语和专业要求。</p>
+    <p className="acPayNote">2026 年 12 月整理自 BOSS 直聘。每条报价先取区间中点，再求平均。120 条中有 106 条要求至少一年经验。这个均值不能当作应届起薪。</p>
     <div className="paySources">
       <details>
         <summary>查看样本来源和算法</summary>

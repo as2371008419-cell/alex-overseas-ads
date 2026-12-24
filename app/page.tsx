@@ -1,38 +1,35 @@
 "use client";
 import {useEffect, useRef, useState} from "react";
-import { ArrowUpRight, ArrowUp, X, Plus } from 'lucide-react';
-import {faq,type Goal} from './content';
+import { ArrowUpRight, ArrowUp, X } from 'lucide-react';
+import {type Goal} from './content';
 import Consult from './Consult';
 import Estimate from './Estimate';
 import Hero from './Hero';
-import Opening,{Mentor,Outlook,Wordmark} from './Opening';
+import Opening,{Outlook,Wordmark} from './Opening';
 import OrbitHero from './OrbitHero';
 
-import Workshop from './Workshop';
-import Campaign from './Campaign';
 import Compare from './Compare';
 import Market from './Market';
-import Library from './Library';
 import {MotionConfig} from 'motion/react';
 import MotionDetails from './MotionDetails';
 import Soundtrack from './Soundtrack';
 
 const links=[
-  ['market','岗位前景'],['demand','市场需求'],['salary','岗位薪资'],['path','职业路线'],['structure','薪资结构'],['sectors','投放品类'],['hiring','招聘公司'],
-  ['mentor','认识 Alex'],['services','八项服务'],['plans','套餐价格'],['practice','投放案例'],['resume','简历样板'],['interview','模拟面经'],['library','图文视频'],['faq','常见问题']
+  ['market','投放做什么'],['demand','为什么选它'],['sectors','行业与品类'],['path','发展方向'],
+  ['salary','市场薪资'],['hiring','岗位与要求'],['structure','年包试算'],['services','陪跑案例'],['plans','套餐价格']
 ]
-const groups=[['market','岗位前景'],['salary','岗位薪资'],['path','职业路线'],['sectors','投放品类'],['hiring','招聘公司'],['mentor','我的陪跑'],['plans','套餐价格']]
+const groups=[['market','了解投放'],['sectors','行业与品类'],['salary','市场薪资'],['hiring','岗位要求'],['services','陪跑案例'],['plans','套餐价格']]
 function groupFor(section:string){
-  return ({demand:"market",structure:"path",services:"mentor"} as Record<string,string>)[section]||section
+  return ({demand:"market",path:"sectors",structure:"hiring"} as Record<string,string>)[section]||section
 }
 function Brand(){
   return <a href="#home" className="brand" aria-label="Alex的海外投放陪跑首页"><Wordmark/><strong>海外投放陪跑</strong></a>
 }
 function Plans({ask}:{ask:(g:Goal)=>void}){
-  return <section className="pricing" id="plans"><div className="area wrap">
+  return <section className="pricing" id="plans"><div className="area wrap deck">
     <div className="chapter">
-      <div className="eyebrow" data-chapter="10   /   Plans">实习与正职 · 收费说明</div>
-      <div><h2>实习和正职，<br/>陪跑怎么收费？</h2><p className="lead">两种方案都包含前面八项服务。我们按你的目标岗位、已有经历和招聘进度安排练习。</p></div>
+      <div className="eyeline">08　/　陪跑方案</div>
+      <div><h2>实习和正职，<br/>陪跑怎么收费？</h2><p className="lead">实习和正职都包含八项陪跑服务。选你这次想拿到的 Offer，看看什么时候付、要付多少。</p></div>
     </div>
     <div className="plans">
       <article>
@@ -79,8 +76,8 @@ function Film({close}:{close:()=>void}){
     {ended&&<div className="filmEnd">
       <h2>换你来答，选哪条广告？</h2>
       <div>
-        <a href="#practice" onClick={follow}>做同一道题</a>
-        <a href="#plans" onClick={follow}>了解陪跑</a>
+        <a href="#services" onClick={follow}>看陪跑示范</a>
+        <a href="#plans" onClick={follow}>查看费用</a>
         <button onClick={()=>{if(video.current){video.current.currentTime=0;finish(false);void video.current.play().catch(()=>{})}}}>再看一遍</button>
       </div>
     </div>}
@@ -89,6 +86,8 @@ function Film({close}:{close:()=>void}){
 
 export default function Home(){
   const [scene,setScene]=useState("")
+  const [example,setExample]=useState<number|null>(null)
+  const [category,choose]=useState(0)
   const bar=useRef<HTMLElement>(null)
   const menu=useRef<HTMLDialogElement>(null)
   const [current,setCurrent]=useState("home"),[raised,raise]=useState(false),[open,toggle]=useState(false);
@@ -105,7 +104,7 @@ export default function Home(){
     setScene(new URLSearchParams(location.search).get('scene')||'')
     const update=()=>{
       if(bar.current)bar.current.classList.toggle("moving",scrollY>32)
-      raise((document.getElementById("services")?.getBoundingClientRect().top??Infinity)<48 && (document.querySelector(".closing")?.getBoundingClientRect().top??Infinity)>48);
+      raise((document.getElementById("hiring")?.getBoundingClientRect().top??Infinity)<56);
       const active=links.filter(([hash])=>(document.getElementById(hash)?.getBoundingClientRect().top??Infinity)<window.innerHeight*.33);
       setCurrent(active[active.length-1]?.[0]||"home");
     };
@@ -126,7 +125,7 @@ export default function Home(){
       <div className="mastInner">
         <Brand/>
         <nav className="quickNav" aria-label="主导航">{groups.map(([id,label])=><a aria-current={groupFor(current)===id?'location':undefined} href={'#'+id} key={id}>{label}</a>)}</nav>
-        <Soundtrack section={current} filmOpen={modal==="film"}/>
+        <Soundtrack section={current} filmOpen={modal==="film"||example!==null}/>
         <button className="askAlex" onClick={()=>show("还没决定")}>微信咨询 <ArrowUpRight size={15}/></button>
         <button className="openMenu" aria-label="打开菜单" aria-controls="chapters" aria-expanded={open} onClick={()=>{menu.current?.showModal();toggle(true)}}><i/><i/></button>
       </div>
@@ -144,31 +143,12 @@ export default function Home(){
       {['1','2','3','cloth'].includes(scene)?<>
         {scene==="cloth"?<Hero watch={()=>show("film")}/>:<OrbitHero watch={()=>show("film")}/>}
         <div id="market" className="altOutlook"><Outlook/></div>
-      </>:<Opening watch={()=>show("film")}/>}
-      <Market/>
-      <Mentor watch={()=>show('film')}/>
-      <Compare/>
+      </>:<Opening choose={choose} watch={()=>show("film")}/>}
+      <Market category={category} choose={choose}/>
+      <Compare example={example} setExample={setExample}/>
       <Plans ask={show}/>
-      <div className="wrap sampleIntro" data-fade=""><small>Alex　/　Workshop</small><h2>想先试一遍？</h2><p>从一组广告数据，到简历上的一行字，再到面试官的追问。下面都是可以直接打开的教学示范。</p></div>
-      <div className="caseIndex wrap" aria-label="案例速览">
-        <a href="#practice"><b>2 个市场</b><span>美日广告投放复盘</span><ArrowUpRight size={21}/></a>
-        <a href="#resume"><b>2 份简历</b><span>完整改稿与批注</span><ArrowUpRight size={21}/></a>
-        <a href="#interview"><b>6 组面经</b><span>回答、追问与点评</span><ArrowUpRight size={21}/></a>
-      </div>
-      <Campaign/>
-      <Workshop/>
-
-      <Library/>
-      <section className="area wrap faq" id="faq">
-        <div><div className="eyebrow">15 &nbsp; / &nbsp; FAQ</div><h2>常见问题</h2></div>
-        <div>{faq.map(([q,a])=><details key={q} name="questions"><summary>{q}<Plus size={21}/></summary><p>{a}</p></details>)}</div>
-      </section>
-      <section className="closing">
-
-        <div className="wrap"><small>Let’s talk</small><h2>想投哪个岗位？<br/>和我聊聊。</h2><p>带一条你想投的招聘信息，告诉我你最没把握的地方。</p><button className="pill blue" onClick={()=>show('还没决定')}>微信咨询 <ArrowUpRight size={20}/></button></div>
-      </section>
     </main>
-    <footer><div className="wrap"><Brand/><a href="#home">回到顶部 <ArrowUp size={16}/></a></div></footer>
+    <footer><div className="wrap"><Brand/><button className="footerTalk" onClick={()=>show("还没决定")}>微信联系 Alex <ArrowUpRight size={15}/></button><a href="#home">回到顶部 <ArrowUp size={16}/></a></div></footer>
     <dialog ref={dialog} className={modal==="film"?"film portraitFilm":""} aria-label={modal==="film"?"陪跑介绍视频":"微信咨询"} onCancel={close} onClick={e=>{if(e.target===e.currentTarget)close()}}>
       <div className="modalInner">
         <button className="dismiss" aria-label="关闭" onClick={close}><X size={20}/></button>
