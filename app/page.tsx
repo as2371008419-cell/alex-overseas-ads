@@ -124,7 +124,7 @@ export default function Home(){
     <header ref={bar} className={"mast"+(raised?" paperNav":"")+(scene==='cloth'?" clothNav":"")}>
       <div className="mastInner">
         <Brand/>
-        <nav className="quickNav" aria-label="主导航">{groups.map(([id,label])=><a aria-current={groupFor(current)===id?'location':undefined} href={'#'+id} key={id}>{label}</a>)}</nav>
+        <nav className="quickNav" aria-label="主导航">{groups.map(([id,label])=><a aria-current={groupFor(current)===id?'location':undefined} href={'#'+id} key={id}>{label}</a>)}<a href="./academy/index.html" className="studyLink">学习与考试 <ArrowUpRight size={13}/></a></nav>
         <Soundtrack section={current} filmOpen={modal==="film"||example!==null}/>
         <button className="askAlex" onClick={()=>show("还没决定")}>微信咨询 <ArrowUpRight size={15}/></button>
         <button className="openMenu" aria-label="打开菜单" aria-controls="chapters" aria-expanded={open} onClick={()=>{menu.current?.showModal();toggle(true)}}><i/><i/></button>
@@ -134,6 +134,7 @@ export default function Home(){
       <div>
         <div className="menuHeading"><Wordmark/><button aria-label="关闭菜单" onClick={()=>menu.current?.close()}><X size={22}/></button></div>
         <nav aria-label="页面目录">
+          <a href="./academy/index.html" className="studyLink"><small>GO</small>海外投放学习与考试<ArrowUpRight size={21}/></a>
           {links.map(([id,label],i)=><a href={'#'+id} key={id} onClick={()=>menu.current?.close()}><small>{String(i+1).padStart(2,"0")}</small>{label}<ArrowUpRight size={21}/></a>)}
         </nav>
         <button className="askAlex" onClick={()=>show("还没决定")}>微信咨询 <ArrowUpRight size={16}/></button>

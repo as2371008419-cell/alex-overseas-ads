@@ -2448,3 +2448,8 @@ dialog.caseWindow{width:min(1240px,94vw);height:91svh;max-height:91svh;max-width
  .shelfGrid{gap:23px}
 }
 @media(max-width:360px){.launch .opening .slogan p{font-size:12.4px}}
+.mast .quickNav a.studyLink,.chapters nav .studyLink{display:inline-flex;align-items:center;color:#89bcff;opacity:1}
+.mast .quickNav a.studyLink{gap:3px}
+.mast.paperNav .quickNav a.studyLink{color:#0664d7}
+.chapters nav .studyLink{width:100%}
+@media(min-width:1081px) and (max-width:1340px){.mast .quickNav{gap:1.25vw;margin-right:5px}.mast .quickNav a{font-size:13px}}

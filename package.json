@@ -6,8 +6,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node scripts/build.cjs",
-    "test": "node scripts/check.cjs"
+    "build": "node scripts/build.cjs && node scripts/build-academy.cjs",
+    "test": "node scripts/check.cjs && node scripts/test-academy.cjs"
   },
   "dependencies": {
     "lucide-react": "1.31.0",
