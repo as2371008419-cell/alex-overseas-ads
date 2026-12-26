@@ -1,5 +1,5 @@
 "use client"
-import {useState} from 'react'
+import {useState,useEffect} from 'react'
 import {ArrowDown,ArrowUpRight, GraduationCap, ChartNoAxesCombined, Milestone} from 'lucide-react'
 import PullFrame from "./PullFrame"
 import {Career,PayDetails} from './Comp'
@@ -10,6 +10,16 @@ import jobs from './jobs.json'
 
 export default function Market({category,choose}:{category:number;choose:(n:number)=>void}){
   const [preset,setPreset]=useState<{category:string;track?:string}>({category:''})
+  useEffect(()=>{
+    function openInternships(){
+      if(location.hash!=='#internships')return
+      setPreset({category:'',track:'实习'})
+      requestAnimationFrame(()=>document.getElementById('internships')?.scrollIntoView({block:'start',behavior:'instant'}))
+    }
+    openInternships()
+    window.addEventListener('hashchange',openInternships)
+    return ()=>window.removeEventListener('hashchange',openInternships)
+  },[])
   return <div className="guide">
     <section className="deck demand" id="demand">
       <PullFrame variant="demand">
@@ -35,7 +45,7 @@ export default function Market({category,choose}:{category:number;choose:(n:numb
       <div className="deck">
         <div className="eyeline">05　/　市场薪资</div>
         <h2 className="display">经验不同，<br/>薪资能差多少？</h2>
-        <p className="subline">先看 120 条招聘报价的整体分布。找第一份工作，建议再单独比较校招和实习。</p>
+        <p className="subline">先看 120 条招聘报价的整体分布。还在读大学？<a className="internJump" href="#internships" onClick={()=>setPreset({category:'',track:'实习'})}>查看千人企业的实习日薪 <ArrowDown size={16}/></a></p>
         <PayData/>
       </div>
     </section>

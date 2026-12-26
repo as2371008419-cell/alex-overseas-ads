@@ -3,7 +3,7 @@ import {useRef} from "react"
 import {ArrowDown,ArrowLeft,ArrowRight} from 'lucide-react'
 import {groups,Tile} from './SectorCatalog'
 const ads=groups.flatMap(({name,src,ads},i)=>ads.map((ad,j)=>({ad,src,name,i,j})))
-const match=['游戏','短剧','网文','社交','AI 应用','工具应用','移动应用','在线教育','跨境电商','品牌出海','跨境电商','','企业服务','品牌出海','品牌出海','']
+const match=['游戏','短剧','网文','社交','AI 应用','工具应用','移动应用','在线教育','跨境电商','品牌出海','跨境电商','旅游预订','企业服务','品牌出海','品牌出海','']
 export default function Sectors({current,choose,filter}:{current:number;choose:(n:number)=>void;filter:(s:string)=>void}){
   const preview=useRef<HTMLDivElement>(null)
   function show(n:number){

@@ -40,7 +40,8 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
 ## 内容维护
 
 - `app/SectorCatalog.tsx` 存放品类图例和模拟广告文案，`app/Sectors.tsx` 将图例关联到招聘筛选条件。
-- `app/jobs.json` 收录 58 份有具体要求的招聘样本，`app/salary.json` 收录 120 条市场报价。两组样本可能重合，分别统计。更新数据时同步替换 `docs/assets/jobs.xlsx`，并校对页面说明和 `scripts/check.cjs` 中的统计数字。构建脚本不会自动生成工作簿。
+- `app/jobs.json` 收录 86 份招聘样本，其中校招 15 份、社招 39 份、实习 32 份。`app/salary.json` 收录 120 条市场报价。两组样本可能重合，分别统计。更新数据时同步替换 `docs/assets/jobs.xlsx`，并校对页面说明、下载版本号和 `scripts/check.cjs` 中的统计数字。构建脚本不会自动生成工作簿。
+- [实习筛选页](https://as2371008419-cell.github.io/alex-overseas-ads/#internships) 收录 BOSS 直聘公开样本，覆盖 6 城、21 家企业。仅纳入 1000–9999 人和 10000 人以上两档，排除无法确认严格超过 500 人的 500–999 人档。按主要职责分为直接投放、数据与运营和投放创意。20 条附职位直链，另 12 条仅有往期列表。职位可能下架，同一企业的不同链接可能对应不同批次。
 - `app/Compare.tsx` 管理四个陪跑场景和案例入口，主页面到套餐价格和微信咨询为止。
 - 陪跑项目与收费说明在 `app/page.tsx`、`app/Estimate.tsx` 和 `app/content.ts`。变更价格时也要同步检查短片、海报和测试中的金额。
 - 微信好友二维码在 `docs/assets/wechat.png`。替换后请用手机验证识别结果。

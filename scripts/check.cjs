@@ -36,12 +36,26 @@ assert.equal((html.match(/class="spot"/g)||[]).length,5)
 assert.equal((html.match(/class="kindGroup"/g)||[]).length,4)
 assert.equal((html.match(/<div class="sectorOptions"[^>]+>(.*?)<\/button><\/div>/g)||[]).length,4)
 const jobs=require('../app/jobs.json')
-assert.equal(jobs.length,58)
+assert.equal(jobs.length,86)
 assert.equal(new Set(jobs.map(r=>r.url)).size,jobs.length)
 assert.equal(new Set(jobs.map(r=>r.city)).size,14)
-assert.equal(new Set(jobs.map(r=>r.category)).size,15)
-for(const [track,count] of Object.entries({'校招':15,'社招':39,'实习':4})){
+assert.equal(new Set(jobs.map(r=>r.category)).size,16)
+for(const [track,count] of Object.entries({'校招':15,'社招':39,'实习':32})){
   assert.equal(jobs.filter(r=>r.track===track).length,count)
+}
+const interns=jobs.filter(r=>r.track==='实习')
+assert(html.includes('href="#internships"')&&html.includes('href="./assets/jobs.xlsx?v=boss32"'))
+assert.equal(new Set(interns.map(r=>r.city)).size,6)
+assert.equal(new Set(interns.map(r=>r.company)).size,21)
+assert.equal(new Set(interns.map(r=>[r.company,r.city,r.role].join('/'))).size,interns.length)
+assert.equal(interns.filter(r=>r.url.includes('/job_detail/')).length,20)
+for(const [kind,count] of Object.entries({'直接投放':14,'数据与运营':9,'投放创意':9})){
+  assert.equal(interns.filter(r=>r.kind===kind).length,count)
+}
+for(const j of interns){
+  assert.equal(j.source,'BOSS直聘')
+  assert(['1000-9999人','10000人以上'].includes(j.size))
+  for(const link of [j.url,j.evidence,j.sizeSource]) assert.match(link,/^https:\/\/(www|m)\.zhipin\.com\/(job_detail|zhaopin)\//)
 }
 for(const j of jobs){
   assert(j.payMin>0 && j.payMax>=j.payMin && j.requirements.length>=2 && j.company && j.education && j.experience,j.url)
